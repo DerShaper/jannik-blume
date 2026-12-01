@@ -164,14 +164,16 @@ ul#highlightlist li::before {
 }
 
 
-.galerie {
-   
+.gallerie {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.galerie img {
-    width: 10%;
-    
-    
+.gallerie img {
+    width: 100%;
+    height: auto;
+    display: block;
 }
 
 
