@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" conten="width=device-width, initial-scale=1">
+        <title>Jannik Blume</title>
+        <meta name="description" content="Sponsorenmappe Motorsportler Jannik Blume">
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="bilder/logos/jb-logo_64.png">
+    </head>
+    <body>
+
+        <div id="header"></div>
+        <script>
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('header').innerHTML = html;
+            });
+        </script>
+
+        <h1>Ziele</h1>
+        <br><br>
+        <b>Für 2027:</b>
+        <br><br>
+        <p>
+            <b>Regional</b><br>
+            konstant um den Sieg fahren. <br><br>
+
+            <b>Überregional</b><br>
+            CrossFinals Sieg in der MX1 Kategorie.<br><br>
+
+            <b>Deutsche Meisterschaft - Open</b><br>
+            die Top 10 fest im Visier, die Top 5 als ambitioniertes Ziel. <br><br>
+        
+            <b>ADAC MX Masters</b><br>
+            im internationalen Fahrerfeld die Füße nass machen.<br><br>
+
+            <b>Zweitakt Europameisterschaft</b><br>
+            den Sprung in die Punkteränge schaffen.<br><br>
+
+            <b>Amateur SX Series - MX1</b><br>
+            der Sieg, sofern es der Rennkalender zulässt.<br><br>
+
+        </p>
+
+        <br><br>
+        <a href="ergebnisse.html">Ergebnisse</a>
+        <a href="">Über mich</a>
+        
+        
+        <br><br><br>
+        <a href="index.html">Zurück zur Startseite</a>
+        <br><br><br>
+        
+
+        
+
+       <div id="footer"></div>
+        <script>
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer').innerHTML = html;
+            });
+
+        function scrollSponsors(direction) {
+            const slider = document.getElementById("sponsorSlider");
+
+            if (slider) {
+                const logo = slider.querySelector("img");
+                const gap = 15;
+                const scrollAmount = (logo.offsetWidth + gap) * 4;
+
+                slider.scrollBy({
+                    left: direction * scrollAmount,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        </script>
+
+    </body>
+</html>

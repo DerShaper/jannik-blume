@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" conten="width=device-width, initial-scale=1">
+        <title>Jannik Blume</title>
+        <meta name="description" content="Sponsorenmappe Motorsportler Jannik Blume">
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="bilder/logos/jb-logo_64.png">
+    </head>
+    <body>
+
+        <div id="header"></div>
+        <script>
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('header').innerHTML = html;
+            });
+        </script>
+
+    <img src="bilder/erstes-bike.jpg" alt="Mein erstes Motorrad 2005" style="width: 50%; height: auto;">        
+
+        <p>
+
+            
+            Mit 4 saß ich zum ersten mal auf einem Motorrad. 
+            <br><br>|
+            <br><br>
+            Das "Motocross-Virus" hat sich eingenistet.
+            <br><br>|
+            <br><br>
+            Heute fahre ich immernoch liebend gern :D
+        </p>
+
+
+        
+        <br><br><br>
+        <a href="index.html">Zurück zur Startseite</a>
+        <br><br><br>
+        
+
+        
+
+       <div id="footer"></div>
+        <script>
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer').innerHTML = html;
+            });
+
+        function scrollSponsors(direction) {
+            const slider = document.getElementById("sponsorSlider");
+
+            if (slider) {
+                const logo = slider.querySelector("img");
+                const gap = 15;
+                const scrollAmount = (logo.offsetWidth + gap) * 4;
+
+                slider.scrollBy({
+                    left: direction * scrollAmount,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        </script>
+
+    </body>
+</html>

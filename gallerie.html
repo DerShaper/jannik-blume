@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" conten="width=device-width, initial-scale=1">
+        <title>Jannik Blume</title>
+        <meta name="description" content="Sponsorenmappe Motorsportler Jannik Blume">
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/png" href="bilder/logos/jb-logo_64.png">
+    </head>
+    <body>
+
+        <div id="header"></div>
+        <script>
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('header').innerHTML = html;
+            });
+        </script>
+
+        <h1>Gallerie</h1>
+        <br>
+        
+
+        <div class="gallerie">
+            
+            <img src="curtis_speedo.png" alt="">
+            <img src="reichling2026.jpg" alt="">
+
+        </div>
+
+
+
+        <br><br><br>
+        <a href="index.html">Zurück zur Startseite</a>
+        <br><br><br>
+        
+
+       <div id="footer"></div>
+        <script>
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('footer').innerHTML = html;
+            });
+
+        function scrollSponsors(direction) {
+            const slider = document.getElementById("sponsorSlider");
+
+            if (slider) {
+                const logo = slider.querySelector("img");
+                const gap = 15;
+                const scrollAmount = (logo.offsetWidth + gap) * 4;
+
+                slider.scrollBy({
+                    left: direction * scrollAmount,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        </script>
+
+    </body>
+</html>

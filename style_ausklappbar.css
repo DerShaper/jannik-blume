@@ -1,0 +1,228 @@
+
+    body {
+      position: relative;
+      text-align: center;
+      max-width: 650px;
+      margin: 0px auto;
+      padding: 12px;
+      font-family:courier new,Courier,monospace;
+    }
+
+    body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: url("bilder/whip_grau_1920.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.1;
+    z-index: -1;
+    }
+
+    .socials {
+        word-spacing: 1em;
+    }
+
+    nav {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 12px;
+      justify-content: center;
+    }
+
+    h1 {
+      margin: 0px;
+    }
+
+    header>p {
+      margin: 0.25em 0;
+    }
+
+    a {
+      color: #044c9f;
+    }
+
+#a{width:75vw;padding:1vh;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:courier new,Courier,monospace}
+#b{font-size:0;display:inline;white-space:nowrap}
+#c,#d,#e{font-size:4vh;white-space:pre-wrap}
+#c{color:gray; font-weight: bold;}
+#d{color:red;text-decoration:underline}
+#g{font-size:5vh}
+#h{color:green}
+#h:hover{cursor:pointer}}
+
+.subtitle {
+    margin-top: 12px;
+}
+
+
+ul {
+    list-style: none;
+    padding-left: 0;
+    text-align: center;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding-top: 0;
+    line-height: 1.2;
+
+     
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+  margin: 0 auto;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid #454545;
+  border-bottom: 1px solid #454545;
+  transform: rotate(45deg);
+  margin: 0 0 2px 2px;
+  transition: transform 0.2s;
+  vertical-align: middle;
+}
+
+details[open] summary::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+  margin-top: 0;
+  padding-top: 0;
+  margin: 0 0 0 2px;
+}
+
+details {
+  display: flex;
+  flex-direction: column;
+}
+
+details summary {
+  order: 2;
+  margin: -4px auto 0;
+  padding: 0;
+  line-height: 1;
+}
+
+details[open] summary {
+  margin: 2px auto 0;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button .pfeil {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid #454545;
+  border-bottom: 1px solid #454545;
+  transform: rotate(225deg);
+  
+}
+
+details ul {
+  order: 1;
+}
+
+table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 30px 0;
+}
+
+th, td{
+    text-align: left;
+    white-space: nowrap;
+}
+
+h1 a,
+h1 a:link,
+h1 a:visited,
+h1 a:hover,
+h1 a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul#highlightlist {
+  display: table;
+  margin: 0 auto;
+  text-align: left;
+  padding-left: 20px;
+}
+
+ul#highlightlist li::before {
+  content: "– ";
+}
+
+#ergebnisse a:not(#vlog){
+  text-decoration: none;
+}
+
+
+
+
+
+
+.sponsor-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.sponsor-arrow {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 45px;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.sponsor-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+}
+
+.sponsor-container::-webkit-scrollbar {
+    display: none;
+}
+
+.sponsor-container img {
+    flex: 0 0 calc((100% - 45px) / 4);
+    min-width: 0;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+}
+
+#bibelvers {
+  
+}
