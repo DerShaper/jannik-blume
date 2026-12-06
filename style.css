@@ -8,24 +8,24 @@
       font-family:courier new,Courier,monospace;
     }
 
-    body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    /* Feste Höhe (größter Viewport), damit das Bild am Handy nicht springt,
-       wenn die Adressleiste beim Scrollen ein- oder ausfährt. */
-    height: 100vh;
-    height: 100lvh;
-    transform: translateZ(0);
-    pointer-events: none;
+    /* Hintergrundbild scrollt mit der Seite und wird nach unten
+       wiederholt, solange die Seite lang ist. Die weiße Schicht darüber
+       macht es blass (wie vorher die Deckkraft). */
+    html {
+    background-color: #fff;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)),
+        url("bilder/whip_grau_1920.jpg");
+    background-size: 100% 100%, 100% auto;
+    background-position: top center;
+    background-repeat: repeat, repeat-y;
+    }
 
-    background-image: url("bilder/whip_grau_1920.jpg");
-    background-size: cover;
-    background-position: center;
-    opacity: 0.05;
-    z-index: -1;
+    /* Am Handy: Bild bildschirmhoch statt bildschirmbreit, sonst wäre es winzig */
+    @media (max-width: 700px) {
+    html {
+        background-size: 100% 100%, auto 100vh;
+    }
     }
 
     .socials {
