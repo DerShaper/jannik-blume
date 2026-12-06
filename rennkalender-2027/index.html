@@ -58,6 +58,12 @@ h2{font-size:1.35rem}
 .splitter .grip{position:sticky;top:45vh;margin:0 auto;width:6px;height:44px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
 .splitter:hover .grip,.splitter.drag .grip{background:var(--muted)}
 body.splitting{cursor:col-resize;user-select:none}
+.hsplit{height:16px;margin:-16px 0;cursor:row-resize;position:relative;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center}
+.hsplit::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:transparent;transition:background .15s}
+.hsplit:hover::before,.hsplit.drag::before{background:var(--line)}
+.hsplit .grip{position:relative;width:44px;height:6px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
+.hsplit:hover .grip,.hsplit.drag .grip{background:var(--muted)}
+body.hsplitting{cursor:row-resize;user-select:none}
 .leftcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px;min-width:0}
 .leftcol>*{flex:none}
 .mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -266,6 +272,7 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
       <div class="pickbanner" id="pickBanner" hidden><span id="pickText">Klicke auf die Karte, um den Ort zu setzen.</span><button class="small" id="pickCancel">Abbrechen</button></div>
       <div class="legend" id="legend"></div>
     </div>
+    <div class="hsplit" id="mapSplitter" role="separator" aria-orientation="horizontal" aria-label="Kartenhöhe ändern" title="Ziehen, um die Kartenhöhe zu ändern · Doppelklick setzt zurück"><div class="grip"></div></div>
     <details class="panel layers" id="layersPanel" open>
       <summary>Veranstaltungen</summary>
       <div class="newser">
@@ -327,6 +334,20 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
       </details>
+<script>
+// Kartenhöhe per Ziehen am Griff unter der Karte, im Browser gemerkt; Doppelklick = Standard
+(function(){const hs=document.getElementById("mapSplitter"),map=document.getElementById("map");if(!hs||!map)return;
+const clamp=h=>Math.round(Math.max(220,Math.min(Math.max(320,innerHeight*1.2),h)));
+function apply(h){if(h){map.style.height=clamp(h)+"px";}else map.style.height="";}
+let cur=null;try{const v=parseFloat(localStorage.getItem("rk_maph"));if(v>0){cur=v;apply(v);}}catch(e){}
+const kick=()=>window.dispatchEvent(new Event("rk-split"));
+hs.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();hs.setPointerCapture(e.pointerId);hs.classList.add("drag");document.body.classList.add("hsplitting");
+  const y0=e.clientY,h0=map.getBoundingClientRect().height;const mv=ev=>{cur=clamp(h0+ev.clientY-y0);apply(cur);};
+  const up=()=>{hs.removeEventListener("pointermove",mv);hs.removeEventListener("pointerup",up);hs.removeEventListener("pointercancel",up);hs.classList.remove("drag");document.body.classList.remove("hsplitting");try{if(cur)localStorage.setItem("rk_maph",cur);}catch(e){}kick();};
+  hs.addEventListener("pointermove",mv);hs.addEventListener("pointerup",up);hs.addEventListener("pointercancel",up);});
+hs.addEventListener("dblclick",()=>{cur=null;apply(null);try{localStorage.removeItem("rk_maph");}catch(e){}kick();});
+})();
+</script>
 <script>
 // Spaltentrenner: Breite links/rechts per Ziehen, wird im Browser gemerkt; Doppelklick = Standard
 (function(){const sp=document.getElementById("splitter"),grid=sp&&sp.parentElement;if(!sp)return;const DEF=1.15/2.15;
