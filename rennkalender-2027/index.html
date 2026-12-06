@@ -52,8 +52,7 @@ h2{font-size:1.35rem}
 .board .v{font-family:var(--display);font-size:clamp(1.2rem,2.2vw,1.9rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board .s{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
-.leftcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px;min-width:0;max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-.leftcol::-webkit-scrollbar{display:none}
+.leftcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px;min-width:0}
 .leftcol>*{flex:none}
 .mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 #map{display:block;width:100%;height:min(60vh,600px);touch-action:none;cursor:grab}
@@ -222,7 +221,7 @@ details.panel[open]>summary{margin-bottom:12px}
 textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
 .toggle{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--fg);font-weight:500}
 .toggle input{width:auto}
-@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.leftcol{position:relative;top:0;max-height:none;overflow:visible}#map{height:58vh}}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.leftcol{position:relative;top:0!important}#map{height:58vh}}
 @media (max-width:560px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .v{font-size:1.5rem}h1{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -321,6 +320,12 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
       </details>
+<script>
+// Linke Spalte scrollt mit der Seite: ist sie höher als das Fenster, wandert sie mit, bis ihr Ende sichtbar ist, und bleibt dann stehen (in beide Richtungen).
+(function(){const col=document.querySelector(".leftcol");if(!col)return;const mq=matchMedia("(min-width:901px)");let top=12,last=scrollY;
+function upd(){const dy=scrollY-last;last=scrollY;if(!mq.matches){col.style.top="";return;}const minTop=Math.min(12,innerHeight-col.offsetHeight-12);top=Math.max(minTop,Math.min(12,top-dy));col.style.top=top+"px";}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",()=>{last=scrollY;upd();});if(window.ResizeObserver)new ResizeObserver(()=>{last=scrollY;upd();}).observe(col);upd();})();
+</script>
 <script>for(const id of ["layersPanel","todoPanel","racesPanel"]){const d=document.getElementById(id);try{const v=localStorage.getItem("rk_open_"+id);if(v!==null)d.open=v==="1";}catch(e){}d.addEventListener("toggle",()=>{try{localStorage.setItem("rk_open_"+id,d.open?"1":"0");}catch(e){}});}</script>
 
       <details class="panel" id="settingsPanel">
