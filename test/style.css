@@ -158,7 +158,7 @@ h2{font-size:1.35rem;line-height:1.1}
 .board a.vlink{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
 .board a.vlink:hover{text-decoration-color:var(--accent)}
 .board a.vlink .ext{color:var(--accent);font-size:.8em}
-.board>.versebox{grid-column:1 / -1;padding:16px 16px 12px}
+.board>.versebox{grid-column:1 / -1;padding:24px 16px 21px}
 .verse cite{line-height:1.2}
 
 /* Platzierungen: Gold, Silber, Bronze */
@@ -213,3 +213,14 @@ h2{font-size:1.35rem;line-height:1.1}
 /* YouTube-Vlog: nur rot umrandet */
 .actions a.vlog{background:var(--surface-2);border-color:#ff0000;color:var(--fg)}
 .actions a.vlog:hover{background:var(--surface-2);border-color:#cc0000}
+
+/* Sponsorenleiste: größere Logos, enger, Hinweis beim Drüberfahren */
+.sponsor-container{gap:6px;padding:2px 0}
+.sponsor-container a{flex:0 0 calc((100% - 18px) / 4);position:relative;border:1px solid transparent;border-radius:6px;padding:6px 4px;cursor:pointer;transition:border-color .15s,background .15s}
+.sponsor-container img{height:46px;transition:opacity .15s}
+.sp-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.72rem;font-weight:600;line-height:1.15;color:var(--fg);opacity:0;transition:opacity .15s;pointer-events:none;padding:2px}
+.sponsor-container a:hover,.sponsor-container a:focus-visible{border-color:var(--muted);background:var(--surface-2)}
+.sponsor-container a:hover img,.sponsor-container a:focus-visible img{opacity:.15}
+.sponsor-container a:hover .sp-hint,.sponsor-container a:focus-visible .sp-hint{opacity:1}
+@media (prefers-color-scheme: dark){.sp-hint{color:#16191d}.sponsor-container a:hover,.sponsor-container a:focus-visible{background:#e6e9ed}}
+@media (max-width:600px){.sponsor-container img{height:40px}}

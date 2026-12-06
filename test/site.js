@@ -30,7 +30,7 @@
     ['https://www.czretezy.cz/?id=sm_hp&lng=de','cz_chains logo1.png','ČZ Ketten'],
     ['https://rrmotors.lv/','RRmotors.svg','RR Motors Moto Veikals']
   ].map(function(s){
-    return '<a href="'+s[0]+'" target="_blank" rel="noopener"><img src="../bilder/logos/'+encodeURI(s[1])+'" alt="'+s[2]+'"></a>';
+    return '<a href="'+s[0]+'" target="_blank" rel="noopener" title="'+s[2]+' – Webseite öffnen"><img src="../bilder/logos/'+encodeURI(s[1])+'" alt="'+s[2]+'"><span class="sp-hint" aria-hidden="true">Webseite öffnen ↗</span></a>';
   }).join('');
   var foot =
     '<footer class="panel">' +
@@ -54,7 +54,7 @@
     b.addEventListener('click', function(){
       var slider = document.getElementById('sponsorSlider');
       var item = slider.querySelector('a');
-      slider.scrollBy({left: Number(b.dataset.dir) * (item.offsetWidth + 15) * 4, behavior: 'smooth'});
+      slider.scrollBy({left: Number(b.dataset.dir) * (item.offsetWidth + 6) * 4, behavior: 'smooth'});
     });
   });
 })();
