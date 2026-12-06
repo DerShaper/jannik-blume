@@ -99,7 +99,7 @@ h2{font-size:1.35rem;line-height:1.1}
 
 /* Ziele */
 .goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.goals li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 4px;border-top:1px solid var(--line);align-items:start}
+.goals li{display:block;padding:12px 4px;border-top:1px solid var(--line);align-items:start}
 .goals li:first-child{border-top:0;padding-top:2px}
 .goals .gn{font-family:var(--display);font-weight:700;font-size:1.05rem;text-align:center;border:1px solid var(--line);border-radius:6px;padding:4px 0;background:var(--surface-2);font-variant-numeric:tabular-nums}
 .goals .gt{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.15}
