@@ -161,3 +161,4 @@ h2{font-size:1.35rem;line-height:1.1}
 .board a.vlink{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
 .board a.vlink:hover{text-decoration-color:var(--accent)}
 .board a.vlink .ext{color:var(--accent);font-size:.8em}
+.board>.versebox{grid-column:1 / -1;padding:16px}
