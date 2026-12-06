@@ -235,9 +235,9 @@ details.panel[open]>summary{margin-bottom:12px}
 .ldel{padding:2px 6px;line-height:0;background:none;border-color:transparent;color:var(--muted);font-size:.72rem;opacity:.6}
 .ldel:hover{opacity:1;color:var(--accent);border-color:var(--line)}
 .ldel.armed{opacity:1;line-height:1.3;color:#fff;background:var(--accent);border-color:var(--accent)}
-.lrow{display:grid;grid-template-columns:auto 62px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--line);font-size:.85rem}
+.lrow{display:grid;grid-template-columns:auto max-content minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--line);font-size:.85rem}
 .lrow.off .lname,.lrow.off .ldate{opacity:.45;text-decoration:line-through}
-.lrow .ldate{font-variant-numeric:tabular-nums;color:var(--muted)}
+.lrow .ldate{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;margin-right:6px}
 .lrow .lname{background:none;border:0;padding:0;text-align:left;font-weight:500;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .lrow .lname:hover{text-decoration:underline}
 .lgroup.collapsed .lrow{display:none}
