@@ -55,10 +55,10 @@ h2{font-size:1.35rem}
 .board .s{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid{display:grid;grid-template-columns:minmax(0,var(--lf,1.15fr)) 16px minmax(0,var(--rf,1fr));gap:0;align-items:start}
 .splitter{align-self:stretch;cursor:col-resize;position:relative;touch-action:none;user-select:none}
-.splitter::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;border-radius:2px;background:transparent;transition:background .15s}
-.splitter:hover::before,.splitter.drag::before{background:var(--line)}
+.splitter::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;border-radius:2px;background:var(--line);transition:background .15s,width .15s,left .15s}
+.splitter:hover::before,.splitter.drag::before{background:var(--muted);width:3px;left:6.5px}
 .splitter .grip{position:sticky;top:45vh;margin:0 auto;width:6px;height:44px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
-.splitter:hover .grip,.splitter.drag .grip{background:var(--muted)}
+.splitter:hover .grip,.splitter.drag .grip{background:var(--fg);opacity:1}
 body.splitting{cursor:col-resize;user-select:none}
 #racesPanel>summary{gap:10px}
 .opts{margin-left:auto;display:flex;gap:6px;font-family:var(--body)}
@@ -71,10 +71,10 @@ details:not([open]) .opts{display:none}
 .optchip:hover{border-color:var(--muted)}
 .optchip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
 .hsplit{height:16px;margin:-16px 0;cursor:row-resize;position:relative;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center}
-.hsplit::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:transparent;transition:background .15s}
-.hsplit:hover::before,.hsplit.drag::before{background:var(--line)}
+.hsplit::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:var(--line);transition:background .15s,height .15s,top .15s}
+.hsplit:hover::before,.hsplit.drag::before{background:var(--muted);height:3px;top:6.5px}
 .hsplit .grip{position:relative;width:44px;height:6px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
-.hsplit:hover .grip,.hsplit.drag .grip{background:var(--muted)}
+.hsplit:hover .grip,.hsplit.drag .grip{background:var(--fg);opacity:1}
 body.hsplitting{cursor:row-resize;user-select:none}
 .leftcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px;min-width:0}
 .leftcol>*{flex:none}
