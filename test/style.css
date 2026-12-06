@@ -258,3 +258,7 @@ h2{font-size:1.35rem;line-height:1.1}
   .step.s4::after{background:var(--accent)}
   .goals2{margin-top:0}
 }
+/* Social-Links oben über der Navigation */
+.top + .socials{margin-top:16px}
+.top + .socials a{font-size:.8rem;padding:5px 12px}
+.top + .socials + .nav{margin-top:10px}

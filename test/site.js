@@ -17,6 +17,11 @@
       '<h1><a href="index.html">Jannik Blume <span class="num">#177</span></a></h1>' +
       '<div class="sub">Deutscher Motocross-Fahrer für das <a href="https://www.schrems-racing.de/informationen/schrems-fantic-racing-team/" target="_blank" rel="noopener">Schrems Fantic Racing Team</a></div>' +
     '</div></header>' +
+    '<nav class="socials">' +
+      '<a target="_blank" rel="noopener" href="https://www.instagram.com/jannikblume?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==">Instagram</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.youtube.com/@jannikblume177">YouTube</a>' +
+      '<a href="mailto:jann.blu@web.de">Email</a>' +
+    '</nav>' +
     '<nav class="nav" aria-label="Seiten">'+nav+'</nav>';
   var sponsors = [
     ['https://www.schrems-racing.de/','schrems logo mit flagge.png','Schrems Racing Parts'],
@@ -40,12 +45,6 @@
         '<div class="sponsor-container" id="sponsorSlider">'+sponsors+'</div>' +
         '<button class="sponsor-arrow" type="button" aria-label="Weiter" data-dir="1">›</button>' +
       '</div>' +
-      '<nav class="socials">' +
-        '<a target="_blank" rel="noopener" href="https://www.instagram.com/jannikblume?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==">Instagram</a>' +
-        '<a target="_blank" rel="noopener" href="https://www.youtube.com/@jannikblume177">YouTube</a>' +
-        '<a href="mailto:jann.blu@web.de">Email</a>' +
-        '<a href="gallerie.html">Gallerie</a>' +
-      '</nav>' +
     '</footer>' +
     '<div class="foot">Letzte Änderung: 06.12.2026 · © 2026 Jannik Blume</div>';
   document.getElementById('header').innerHTML = head;
