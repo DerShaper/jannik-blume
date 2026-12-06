@@ -50,9 +50,10 @@ h2{font-size:1.35rem;line-height:1.1}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 
 /* Bibelvers */
-.verse{margin:0;font-size:1.05rem;line-height:1.55;border-left:3px solid var(--accent);padding:2px 0 2px 14px}
+.versebox{display:flex;align-items:center;gap:16px}
+.verse{margin:0;font-size:1.05rem;line-height:1.55;padding:0;flex:1;min-width:0}
 .verse cite{display:block;margin-top:8px;font-style:normal;font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.pray{font-size:1.5em;line-height:1;text-align:center;margin:12px 0 0}
+.pray{font-size:2.6rem;line-height:1;margin:0;flex:none}
 
 /* Kacheln zu den Unterseiten */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -153,3 +154,4 @@ h2{font-size:1.35rem;line-height:1.1}
 .season .board{margin-bottom:4px}
 .sub3{font-size:1.15rem;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
 .board .v.wrapv{white-space:normal;overflow:visible;font-size:clamp(1.1rem,2.4vw,1.45rem);line-height:1.1}
+@media (max-width:600px){.versebox{gap:12px}.pray{font-size:2.2rem}}
