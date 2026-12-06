@@ -161,13 +161,10 @@ button.small{padding:4px 8px;font-size:.78rem}
 .gmeta{font-size:.78rem}
 .gmeta b{font-weight:500}
 .gdiff{font-variant-numeric:tabular-nums}
-.rstats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
-.rstat{background:var(--surface);padding:6px 9px;min-width:0}
-.rstat .rsl{display:block;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rstat b{display:block;font-size:.95rem;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rstat:last-child:nth-child(odd){grid-column:1/-1}
-.more{container-type:inline-size}
-@container (min-width:380px){.rstats{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.rstat:last-child:nth-child(odd){grid-column:auto}}
+.rstats{display:grid;grid-template-columns:max-content max-content;gap:3px 18px;margin:8px 0 4px;font-size:.88rem}
+.rstat{display:contents}
+.rstat .rsl{color:var(--muted);white-space:nowrap}
+.rstat b{font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rsrc{font-size:.74rem}
 .rnote{margin-top:6px;font-size:.82rem;color:var(--fg);padding-left:8px;border-left:2px solid var(--line)}
 .when{font-family:var(--display);font-size:1.05rem;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
