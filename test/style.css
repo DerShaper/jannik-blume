@@ -2,13 +2,14 @@
 :root{
   --bg:#eef0f2; --surface:#ffffff; --surface-2:#f6f7f8; --fg:#16191d; --muted:#5d6570; --line:#d9dde2;
   --accent:#c8361e; --accent-fg:#ffffff; --ok:#2f7d4a; --link:#044c9f;
+  --gold:#b8860b; --silver:#7d8794; --bronze:#a8612a;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:8px;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#121417; --surface:#1b1e22; --surface-2:#22262b; --fg:#eceef0; --muted:#9aa2ab; --line:#2f343a;
-  --accent:#ef5a3c; --accent-fg:#120806; --ok:#5cbf7c; --link:#7fb0ff; color-scheme:dark}}
+  --accent:#ef5a3c; --accent-fg:#120806; --ok:#5cbf7c; --link:#7fb0ff; --gold:#e6b93c; --silver:#c3cad3; --bronze:#d68a4c; color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
@@ -82,16 +83,12 @@ h2{font-size:1.35rem;line-height:1.1}
 .pos{text-align:right;font-family:var(--display);line-height:1;white-space:nowrap}
 .pos .pn{display:block;font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .pos .pl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.pos.pod .pn{color:var(--fg)}
-.pos.p1 .pn{color:var(--accent)}
-.race:not(:has(.pod,.p1)) .pos .pn{color:var(--muted)}
 
 /* Saisonplatzierungen */
 .titles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .titles li{display:flex;align-items:baseline;gap:12px;padding:8px 4px;border-top:1px solid var(--line)}
 .titles li:first-child{border-top:0;padding-top:0}
 .titles .pn{font-family:var(--display);font-weight:700;font-size:1.4rem;min-width:2.2ch;font-variant-numeric:tabular-nums}
-.titles .p1{color:var(--accent)}
 
 /* Highlights: Strich hängt links, Umbruch bleibt eingerückt */
 .hl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
@@ -162,3 +159,8 @@ h2{font-size:1.35rem;line-height:1.1}
 .board a.vlink:hover{text-decoration-color:var(--accent)}
 .board a.vlink .ext{color:var(--accent);font-size:.8em}
 .board>.versebox{grid-column:1 / -1;padding:16px}
+
+/* Platzierungen: Gold, Silber, Bronze */
+.p1,.p1 .pn,.board .v.p1{color:var(--gold)}
+.p2,.p2 .pn{color:var(--silver)}
+.p3,.p3 .pn,.board .v.p3{color:var(--bronze)}
