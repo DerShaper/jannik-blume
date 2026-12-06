@@ -143,9 +143,13 @@ button.small{padding:4px 8px;font-size:.78rem}
 .coord.ok{color:var(--ok)}
 .listhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .races{display:flex;flex-direction:column}
-.race{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-top:1px solid var(--line);align-items:start;cursor:pointer}
+.race{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-top:1px solid var(--line);align-items:start;cursor:pointer}
 .race:first-child{border-top:0}
 .race.past{opacity:.55}
+.dcol{display:flex;gap:6px;align-items:stretch}
+.dcol .date{width:62px}
+.rnum{width:32px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.15rem;color:#fff;border:1px solid #000;border-radius:6px;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.rnum.none{background:var(--surface-2);color:var(--muted);text-shadow:none}
 .race.sel{background:var(--surface-2);border-radius:6px;box-shadow:inset 0 0 0 2px var(--fg);padding-inline:10px}
 .race.sel+.race{border-top-color:transparent}
 .date{font-family:var(--display);text-align:center;line-height:1;border:1px solid var(--line);border-radius:6px;padding:6px 0;background:var(--surface-2)}
@@ -860,6 +864,7 @@ function renderList(){
   const list=races.filter(isShown).filter(r=>$("showPast").checked||(r.end||r.start)>=t).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
   if(!races.length){const e=el("div","empty");e.append(el("strong",null,"Noch keine Rennen eingetragen"),document.createTextNode("Trag dein erstes Rennen über „Rennen eintragen“ ein. Strecke aus der Liste wählen, dann sitzt der Punkt sofort auf der Karte."));box.append(e);return;}
   if(!list.length){box.append(el("div","empty","Keine Rennen für diese Auswahl."));return;}
+  const order=new Map(races.filter(r=>(r.end||r.start)>=t).sort((a,b)=>(a.start||"").localeCompare(b.start||"")).map((r,i)=>[r.id,i+1]));
   for(const r of list){
     const row=el("div","race"+((r.end||r.start)<t?" past":"")+(r.id===selectedId?" sel":"")); row.dataset.id=r.id; row.tabIndex=0;
     const sd=new Date(r.start+"T00:00:00"); const date=el("div","date"); date.append(el("div","d",String(sd.getDate())),el("div","m",MON[sd.getMonth()]));
@@ -894,12 +899,13 @@ function renderList(){
       if(armedDel==="l:"+r.id){armedDel=null;try{await store.delRace(r.id);hiddenRaces.delete(r.id);saveLayers();if(selectedId===r.id)selectedId=null;expanded.delete(r.id);toast("Rennen gelöscht");}catch(err){toast("Löschen fehlgeschlagen ("+(err&&err.code||"Fehler")+")");}renderAll();}
       else{armedDel="l:"+r.id;window._ad=setTimeout(()=>{armedDel=null;renderList();},4000);renderList();}};
     act.append(ed,del);
+    const dcol=el("div","dcol"); const nb=el("div","rnum"+(order.has(r.id)?"":" none"),order.has(r.id)?String(order.get(r.id)):"–"); if(order.has(r.id))nb.style.background=colorOf(r.series); nb.title=order.has(r.id)?"Rennen "+order.get(r.id)+" · "+r.series:"vergangen"; dcol.append(nb,date);
     const compact=$("compactList").checked, closed=compact&&!expanded.has(r.id)&&r.id!==selectedId;
     if(closed)row.classList.add("closed");
     if(compact){const tg=el("button","rtoggle"+(closed?"":" open"));tg.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';tg.type="button";tg.title=closed?"Details aufklappen":"Details einklappen";tg.setAttribute("aria-expanded",String(!closed));
       tg.onclick=e=>{e.stopPropagation();if(closed){expanded.add(r.id);}else{expanded.delete(r.id);if(r.id===selectedId)selectedId=null;}renderList();};
-      const wc=el("div","whencol");wc.append(when,tg);row.append(date,mid,wc,act);}
-    else row.append(date,mid,when,act);
+      const wc=el("div","whencol");wc.append(when,tg);row.append(dcol,mid,wc,act);}
+    else row.append(dcol,mid,when,act);
     row.onclick=e=>{ if(compact&&!e.target.closest(".more,.actions")){ if(closed){expanded.add(r.id);select(r.id,false);} else {expanded.delete(r.id);if(selectedId===r.id)selectedId=null;renderAll();} } else select(r.id,false); }; row.onkeydown=e=>{if(e.key==="Enter")select(r.id,false);};
     box.append(row);
   }
