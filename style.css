@@ -111,6 +111,21 @@ ul#highlightlist li::before {
   content: "– ";
 }
 
+/* Handy: jedes Highlight als eigener Block, Umbruch sauber eingerückt */
+@media (max-width: 600px) {
+  ul#highlightlist {
+    display: block;
+    padding-left: 0;
+  }
+
+  ul#highlightlist li {
+    padding-left: 2ch;
+    text-indent: -2ch;
+    margin-bottom: 0.7em;
+    line-height: 1.35;
+  }
+}
+
 #ergebnisse a:not(#vlog){
   text-decoration: none;
 }
