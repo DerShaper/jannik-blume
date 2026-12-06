@@ -107,6 +107,12 @@ ul#highlightlist {
   padding-left: 20px;
 }
 
+ul#highlightlist li {
+  /* Umgebrochene Zeilen beginnen unter dem ersten Wort, nicht unter dem Strich */
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+
 ul#highlightlist li::before {
   content: "– ";
 }
@@ -119,8 +125,6 @@ ul#highlightlist li::before {
   }
 
   ul#highlightlist li {
-    padding-left: 2ch;
-    text-indent: -2ch;
     margin-bottom: 0.7em;
     line-height: 1.35;
   }
