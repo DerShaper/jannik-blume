@@ -343,7 +343,7 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
       </section>
 
       <details class="panel" id="racesPanel" open>
-        <summary><span>Termine</span><span class="opts"><label class="optchip" title="Vergangene Rennen anzeigen"><input type="checkbox" id="showPast" checked>Vergangene</label><label class="optchip" title="Alle Termine ausgeklappt anzeigen"><input type="checkbox" id="expandList">Ausgeklappt</label></span></summary>
+        <summary><span>Termine</span><span class="opts"><label class="optchip" title="Vergangene Rennen anzeigen"><input type="checkbox" id="showPast">Vergangene</label><label class="optchip" title="Alle Termine ausgeklappt anzeigen"><input type="checkbox" id="expandList">Ausgeklappt</label></span></summary>
         <div class="races" id="races">
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
@@ -385,7 +385,7 @@ sp.addEventListener("dblclick",()=>{cur=apply(DEF);try{localStorage.removeItem("
 function upd(){const dy=scrollY-last;last=scrollY;if(!mq.matches){col.style.top="";return;}const minTop=Math.min(12,innerHeight-col.offsetHeight-12);top=Math.max(minTop,Math.min(12,top-dy));col.style.top=top+"px";}
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",()=>{last=scrollY;upd();});if(window.ResizeObserver)new ResizeObserver(()=>{last=scrollY;upd();}).observe(col);upd();})();
 </script>
-<script>for(const id of ["layersPanel","todoPanel","racesPanel"]){const d=document.getElementById(id);try{const v=localStorage.getItem("rk_open_"+id);if(v!==null)d.open=v==="1";}catch(e){}d.addEventListener("toggle",()=>{try{localStorage.setItem("rk_open_"+id,d.open?"1":"0");}catch(e){}});}</script>
+<script>for(const id of ["layersPanel","todoPanel","racesPanel"]){const d=document.getElementById(id);d.addEventListener("toggle",()=>{try{localStorage.setItem("rk_open_"+id,d.open?"1":"0");}catch(e){}});}</script>
 
       <details class="panel" id="settingsPanel">
         <summary>Heimatort &amp; Spritrechnung</summary>
