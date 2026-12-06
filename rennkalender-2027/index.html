@@ -341,7 +341,7 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
       </section>
 
       <details class="panel" id="racesPanel" open>
-        <summary><span>Termine</span><span class="opts"><label class="optchip" title="Vergangene Rennen anzeigen"><input type="checkbox" id="showPast" checked>Vergangene</label><label class="optchip" title="Alle Termine eingeklappt anzeigen"><input type="checkbox" id="compactList">Eingeklappt</label></span></summary>
+        <summary><span>Termine</span><span class="opts"><label class="optchip" title="Vergangene Rennen anzeigen"><input type="checkbox" id="showPast" checked>Vergangene</label><label class="optchip" title="Alle Termine ausgeklappt anzeigen"><input type="checkbox" id="expandList">Ausgeklappt</label></span></summary>
         <div class="races" id="races">
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
@@ -836,8 +836,8 @@ $("sFind").onclick=async()=>{const q=$("sHome").value.trim();if(!q){$("sCoord").
   catch(e){$("sCoord").textContent=e.message;$("sCoord").classList.remove("ok");} finally{$("sFind").disabled=false;}};
 $("sPick").onclick=()=>startPick("home");
 $("showPast").addEventListener("change",renderAll);
-try{$("compactList").checked=localStorage.getItem("rk_compact")==="1";}catch(e){}
-$("compactList").addEventListener("change",()=>{expanded.clear();try{localStorage.setItem("rk_compact",$("compactList").checked?"1":"0");}catch(e){}renderList();});
+try{$("expandList").checked=localStorage.getItem("rk_expand")==="1";}catch(e){}
+$("expandList").addEventListener("change",()=>{expanded.clear();try{localStorage.setItem("rk_expand",$("expandList").checked?"1":"0");}catch(e){}renderList();});
 
 // ---------- list ----------
 function fmtDate(r){const a=new Date(r.start+"T00:00:00"),b=new Date((r.end||r.start)+"T00:00:00");
@@ -897,7 +897,7 @@ function renderList(){
       else{armedDel="l:"+r.id;window._ad=setTimeout(()=>{armedDel=null;renderList();},4000);renderList();}};
     act.append(ed,del);
     const dcol=el("div","dcol"); const nb=el("div","rnum"+(order.has(r.id)?"":" none"),order.has(r.id)?String(order.get(r.id)):"–"); if(order.has(r.id))nb.style.background=colorOf(r.series); nb.title=order.has(r.id)?"Rennen "+order.get(r.id)+" · "+r.series:"vergangen"; dcol.append(nb,date);
-    const compact=$("compactList").checked, closed=compact&&!expanded.has(r.id)&&r.id!==selectedId;
+    const compact=!$("expandList").checked, closed=compact&&!expanded.has(r.id)&&r.id!==selectedId;
     if(closed)row.classList.add("closed");
     if(compact){const tg=el("button","rtoggle"+(closed?"":" open"));tg.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';tg.type="button";tg.title=closed?"Details aufklappen":"Details einklappen";tg.setAttribute("aria-expanded",String(!closed));
       tg.onclick=e=>{e.stopPropagation();if(closed){expanded.add(r.id);}else{expanded.delete(r.id);if(r.id===selectedId)selectedId=null;}renderList();};
