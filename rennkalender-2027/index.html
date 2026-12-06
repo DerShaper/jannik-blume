@@ -58,6 +58,16 @@ h2{font-size:1.35rem}
 .splitter .grip{position:sticky;top:45vh;margin:0 auto;width:6px;height:44px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
 .splitter:hover .grip,.splitter.drag .grip{background:var(--muted)}
 body.splitting{cursor:col-resize;user-select:none}
+#racesPanel>summary{gap:10px}
+.opts{margin-left:auto;display:flex;gap:6px;font-family:var(--body)}
+details:not([open]) .opts{display:none}
+.optchip{flex-direction:row;align-items:center;gap:5px;font-size:.75rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;cursor:pointer;user-select:none;background:var(--surface)}
+.optchip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.optchip::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.optchip:has(input:checked){color:var(--fg);background:var(--surface-2);border-color:var(--muted)}
+.optchip:has(input:checked)::before{background:currentColor}
+.optchip:hover{border-color:var(--muted)}
+.optchip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
 .hsplit{height:16px;margin:-16px 0;cursor:row-resize;position:relative;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center}
 .hsplit::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;border-radius:2px;background:transparent;transition:background .15s}
 .hsplit:hover::before,.hsplit.drag::before{background:var(--line)}
@@ -326,14 +336,15 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
       </section>
 
       <details class="panel" id="racesPanel" open>
-        <summary>Termine</summary>
-        <div class="listhead">
-          <div class="toggles"><label class="toggle"><input type="checkbox" id="showPast" checked> vergangene zeigen</label><label class="toggle"><input type="checkbox" id="compactList"> eingeklappt anzeigen</label></div>
-        </div>
+        <summary><span>Termine</span><span class="opts"><label class="optchip" title="Vergangene Rennen anzeigen"><input type="checkbox" id="showPast" checked>Vergangene</label><label class="optchip" title="Alle Termine eingeklappt anzeigen"><input type="checkbox" id="compactList">Eingeklappt</label></span></summary>
         <div class="races" id="races">
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
       </details>
+<script>
+// Optionen in der Kopfzeile von „Termine“: Klick schaltet die Option, klappt die Liste aber nicht zu
+document.querySelectorAll("#racesPanel .optchip").forEach(l=>l.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const i=l.querySelector("input");i.checked=!i.checked;i.dispatchEvent(new Event("change",{bubbles:true}));}));
+</script>
 <script>
 // Kartenhöhe per Ziehen am Griff unter der Karte, im Browser gemerkt; Doppelklick = Standard
 (function(){const hs=document.getElementById("mapSplitter"),map=document.getElementById("map");if(!hs||!map)return;
