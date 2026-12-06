@@ -13,11 +13,10 @@
     return '<a href="'+l[0]+'"'+(l[2]===page?' aria-current="page"':'')+'>'+l[1]+'</a>';
   }).join('');
   var head =
-    '<header class="top"><div>' +
-      '<div class="eyebrow"><span class="flag" aria-hidden="true"></span>Motocross · Startnummer 177</div>' +
+    '<header class="top"><a href="index.html" class="logo-link"><img class="logo" src="../bilder/logos/jb-logo.png" alt="JB Logo"></a><div>' +
       '<h1><a href="index.html">Jannik Blume <span class="num">#177</span></a></h1>' +
       '<div class="sub">Deutscher Motocross-Fahrer für das <a href="https://www.schrems-racing.de/" target="_blank" rel="noopener">Schrems Fantic Racing Team</a></div>' +
-    '</div><img class="logo" src="../bilder/logos/jb-logo.png" alt=""></header>' +
+    '</div></header>' +
     '<nav class="nav" aria-label="Seiten">'+nav+'</nav>';
   var sponsors = [
     ['https://www.schrems-racing.de/','schrems logo mit flagge.png','Schrems Racing Parts'],
