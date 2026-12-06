@@ -262,3 +262,4 @@ h2{font-size:1.35rem;line-height:1.1}
 .top + .socials{margin-top:16px}
 .top + .socials a{font-size:.8rem;padding:5px 12px}
 .top + .socials + .nav{margin-top:10px}
+.actions a .ext{color:var(--accent)}
