@@ -51,7 +51,13 @@ h2{font-size:1.35rem}
 .board .eyebrow{align-self:end}
 .board .v{font-family:var(--display);font-size:clamp(1.2rem,2.2vw,1.9rem);font-weight:600;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .board .s{color:var(--muted);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,var(--lf,1.15fr)) 16px minmax(0,var(--rf,1fr));gap:0;align-items:start}
+.splitter{align-self:stretch;cursor:col-resize;position:relative;touch-action:none;user-select:none}
+.splitter::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.splitter:hover::before,.splitter.drag::before{background:var(--line)}
+.splitter .grip{position:sticky;top:45vh;margin:0 auto;width:6px;height:44px;border-radius:3px;background:var(--line);opacity:.8;transition:background .15s}
+.splitter:hover .grip,.splitter.drag .grip{background:var(--muted)}
+body.splitting{cursor:col-resize;user-select:none}
 .leftcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:16px;min-width:0}
 .leftcol>*{flex:none}
 .mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -221,7 +227,7 @@ details.panel[open]>summary{margin-bottom:12px}
 textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
 .toggle{flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--fg);font-weight:500}
 .toggle input{width:auto}
-@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.leftcol{position:relative;top:0!important}#map{height:58vh}}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.splitter{display:none}.leftcol{position:relative;top:0!important}#map{height:58vh}}
 @media (max-width:560px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.board .v{font-size:1.5rem}h1{font-size:1.7rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -279,6 +285,7 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
       <div class="todolist" id="todoList"></div>
     </details>
     </div>
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Spaltenbreite ändern" title="Ziehen, um die Breite zu ändern · Doppelklick setzt zurück"><div class="grip"></div></div>
 
     <div class="stack">
       <section class="panel" id="formPanel" hidden>
@@ -320,6 +327,19 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
           <div class="empty" id="loading">Rennen werden geladen …</div>
         </div>
       </details>
+<script>
+// Spaltentrenner: Breite links/rechts per Ziehen, wird im Browser gemerkt; Doppelklick = Standard
+(function(){const sp=document.getElementById("splitter"),grid=sp&&sp.parentElement;if(!sp)return;const DEF=1.15/2.15;
+function apply(p){p=Math.max(.25,Math.min(.75,p));grid.style.setProperty("--lf",p+"fr");grid.style.setProperty("--rf",(1-p)+"fr");return p;}
+let cur=DEF;try{const v=parseFloat(localStorage.getItem("rk_split"));if(v>0)cur=apply(v);}catch(e){}
+const kick=()=>window.dispatchEvent(new Event("rk-split"));
+sp.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();sp.setPointerCapture(e.pointerId);sp.classList.add("drag");document.body.classList.add("splitting");
+  const r=grid.getBoundingClientRect();const mv=ev=>{cur=apply((ev.clientX-r.left-8)/(r.width-16));};
+  const up=()=>{sp.removeEventListener("pointermove",mv);sp.removeEventListener("pointerup",up);sp.removeEventListener("pointercancel",up);sp.classList.remove("drag");document.body.classList.remove("splitting");try{localStorage.setItem("rk_split",cur);}catch(e){}kick();};
+  sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",up);sp.addEventListener("pointercancel",up);});
+sp.addEventListener("dblclick",()=>{cur=apply(DEF);try{localStorage.removeItem("rk_split");}catch(e){}kick();});
+})();
+</script>
 <script>
 // Linke Spalte scrollt mit der Seite: ist sie höher als das Fenster, wandert sie mit, bis ihr Ende sichtbar ist, und bleibt dann stehen (in beide Richtungen).
 (function(){const col=document.querySelector(".leftcol");if(!col)return;const mq=matchMedia("(min-width:901px)");let top=12,last=scrollY;
@@ -556,6 +576,7 @@ fetch("europe.json").then(r=>r.json()).then(data=>{
   setupProj(); renderMap(); fitAll(false);
 }).catch(()=>{});
 window.addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{setupProj();renderMap();},150);});
+window.addEventListener("rk-split",()=>{clearTimeout(window._rz);setupProj();renderMap();fitAll(false);});
 
 function visibleRaces(){return races.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lon)&&isShown(r));}
 function renderMap(){
