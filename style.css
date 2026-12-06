@@ -11,7 +11,15 @@
     body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Feste Höhe (größter Viewport), damit das Bild am Handy nicht springt,
+       wenn die Adressleiste beim Scrollen ein- oder ausfährt. */
+    height: 100vh;
+    height: 100lvh;
+    transform: translateZ(0);
+    pointer-events: none;
 
     background-image: url("bilder/whip_grau_1920.jpg");
     background-size: cover;
