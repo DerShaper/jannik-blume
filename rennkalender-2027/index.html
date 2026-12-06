@@ -13,6 +13,8 @@
 .readonly .ldel,.readonly .newser,.readonly .lempty,.readonly .actions a.delbtn,.readonly .actions a.edlink,.readonly .actions a.icslink,.readonly .gdiff{display:none!important}
 .readonly .lhead input.cpick{pointer-events:none}
 .stand{font-size:.8rem;color:var(--muted);margin-top:2px}
+details.panel.nofold>summary{cursor:default}
+details.panel.nofold>summary::after{display:none!important}
 </style>
 <title>Rennkalender 2027 · Jannik Blume</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1056,6 +1058,10 @@ fillSettings(); renderAll(); initStore();
 </script>
 
 <script>document.getElementById("standNote").textContent="Stand: "+window.PRESET_STAND+" · Anfahrt ab Treuchtlingen";</script>
+<script>(function(){const mq=matchMedia("(min-width:901px)");const ids=["racesPanel","layersPanel"];
+function fix(){ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.classList.toggle("nofold",mq.matches);if(mq.matches)d.open=true;});}
+ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.querySelector("summary").addEventListener("click",e=>{if(mq.matches&&!e.target.closest(".opts"))e.preventDefault();});});
+mq.addEventListener("change",fix);fix();})();</script>
 
 </body>
 </html>
