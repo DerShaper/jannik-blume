@@ -298,6 +298,7 @@ details.panel>summary,.board .v,.when,.date{font-family:"Courier New",Courier,mo
 .splitter::before,.hsplit::before{background:#bdbdbd;transition:background .15s}
 .splitter:hover::before,.splitter.drag::before{background:#000;width:3px;left:6.5px}
 .hsplit:hover::before,.hsplit.drag::before{background:#000;height:3px;top:6.5px}
+@media (min-width:901px){.grid{grid-template-columns:minmax(0,var(--lf,1.15fr)) 44px minmax(0,var(--rf,1fr))}.splitter::before{left:21px}.splitter:hover::before,.splitter.drag::before{left:20.5px}}
 .splitter:hover .grip,.splitter.drag .grip,.hsplit:hover .grip,.hsplit.drag .grip{opacity:1}
 .lhead input.cpick,.newserform input.cpick{border-radius:0!important}
 .lhead input.cpick::-webkit-color-swatch,.newserform input.cpick::-webkit-color-swatch{border-radius:0!important}
