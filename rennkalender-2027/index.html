@@ -918,7 +918,7 @@ function renderBoard(){
   const src=ng===trips.length?"laut Google Maps":ng?`${ng}/${trips.length} Google, Rest geschätzt`:"geschätzt";
   const fees=vis.filter(r=>Number.isFinite(r.fee)); $("bFee").textContent=fees.length?fmtEur.format(d3.sum(fees,r=>r.fee)):"–";
   $("bFeeS").textContent=!vis.length?"\u00a0":fees.length===vis.length?`${vis.length} ${vis.length===1?"Rennen":"Rennen"}`:`${fees.length} von ${vis.length} mit Angabe`;
-  if(trips.length){$("bKm").textContent=fmt0.format(d3.sum(trips,x=>x.km));$("bKmS").textContent=(settings.roundTrip?"hin und zurück, ":"nur Hinfahrt, ")+src;
+  if(trips.length){$("bKm").textContent=fmt0.format(d3.sum(trips,x=>x.km))+" km";$("bKmS").textContent=(settings.roundTrip?"hin und zurück, ":"nur Hinfahrt, ")+src;
     $("bTime").textContent=fmtH(d3.sum(trips,x=>x.hours*(settings.roundTrip?2:1)));$("bTimeS").textContent=(settings.roundTrip?"hin und zurück, ":"nur Hinfahrt, ")+src;
     $("bCost").textContent=fmtEur.format(d3.sum(trips,x=>x.cost));$("bCostS").textContent=`${num(settings.consumption,0).toLocaleString("de-DE")} l/100 km · ${num(settings.price,0).toLocaleString("de-DE",{minimumFractionDigits:2})} €/l`;}
   else{$("bKm").textContent="–";$("bKmS").textContent=settings.home?"noch keine Rennen mit Ort":"Heimatort fehlt";$("bTime").textContent="–";$("bTimeS").textContent="\u00a0";$("bCost").textContent="–";$("bCostS").textContent="\u00a0";}
