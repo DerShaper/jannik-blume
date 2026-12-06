@@ -190,3 +190,23 @@ h2{font-size:1.35rem;line-height:1.1}
   .pos .pn{display:table;margin-left:auto}
   .board .v.p1,.board .v.p3{display:table;max-width:100%}
 }
+
+/* Plätze ab 4 dezenter, damit die Top 3 herausstechen */
+.pos:not(.p1):not(.p2):not(.p3) .pn{color:var(--muted);opacity:.7;font-weight:600}
+.titles .pn:not(.p1):not(.p2):not(.p3){color:var(--muted);opacity:.7;font-weight:600}
+:root{--silver-m:linear-gradient(170deg,#a9b4c2 0%,#4f5b6b 35%,#f2f5f9 50%,#47525f 64%,#8a96a6 100%)}
+@media (prefers-color-scheme: dark){:root{--silver-m:linear-gradient(170deg,#ffffff 0%,#b9c3cf 35%,#ffffff 50%,#9aa5b2 64%,#e8edf2 100%)}}
+
+/* Top 3 als Medaillen-Kästchen, Plätze ab 4 schlicht */
+.pos:not(.p1):not(.p2):not(.p3) .pn,.titles .pn:not(.p1):not(.p2):not(.p3){color:var(--fg);opacity:1;font-weight:600}
+.pos:not(.p1):not(.p2):not(.p3){padding:5px 9px;border:1px solid transparent}
+.pos.p1,.pos.p2,.pos.p3{border-radius:6px;padding:5px 9px;border:1px solid}
+.pos.p1{background:linear-gradient(160deg,#fff8dc,#f3e1a2 55%,#fff6d0);border-color:#e2c46a}
+.pos.p2{background:linear-gradient(160deg,#f7f9fb,#dde3ea 55%,#f4f6f9);border-color:#b9c2cd}
+.pos.p3{background:linear-gradient(160deg,#fff1e4,#f0d0b2 55%,#fbeadb);border-color:#d6a37a}
+.pos.p1 .pl,.pos.p2 .pl,.pos.p3 .pl{color:var(--fg);opacity:.75}
+@media (prefers-color-scheme: dark){
+  .pos.p1{background:linear-gradient(160deg,#3a3014,#56461a 55%,#3a3014);border-color:#8c7330}
+  .pos.p2{background:linear-gradient(160deg,#2f343b,#474e58 55%,#2f343b);border-color:#7d8795}
+  .pos.p3{background:linear-gradient(160deg,#3a2616,#57391f 55%,#3a2616);border-color:#94623a}
+}
