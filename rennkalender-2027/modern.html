@@ -1062,6 +1062,26 @@ fillSettings(); renderAll(); initStore();
 function fix(){ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.classList.toggle("nofold",mq.matches);if(mq.matches)d.open=true;});}
 ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.querySelector("summary").addEventListener("click",e=>{if(mq.matches&&!e.target.closest(".opts"))e.preventDefault();});});
 mq.addEventListener("change",fix);fix();})();</script>
+<div id="footer" class="jbfoot"></div>
+<style>
+.jbfoot{max-width:650px;margin:0 auto;padding:12px 12px 24px;text-align:center;font-family:"courier new",Courier,monospace;color:#000;font-size:16px;line-height:normal}
+.jbfoot h3{font-family:inherit;font-size:1.17em;font-weight:700;margin:1em 0;letter-spacing:0;text-transform:none;color:#000}
+.jbfoot a{color:#044c9f}
+.jbfoot nav.socials{display:inline-flex;flex-wrap:wrap;gap:12px;padding:16px 12px;justify-content:center;word-spacing:1em}
+.jbfoot hr{border:0;border-top:1px solid #808080}
+.jbfoot .sponsor-wrapper{display:flex;align-items:center;gap:15px;width:100%}
+.jbfoot .sponsor-arrow{flex:0 0 35px;width:35px;height:45px;border:none!important;background:transparent!important;box-shadow:none!important;font-size:24px;cursor:pointer;padding:0;color:#000;border-radius:0}
+.jbfoot .sponsor-container{display:flex;align-items:center;gap:15px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1;min-width:0}
+.jbfoot .sponsor-container::-webkit-scrollbar{display:none}
+.jbfoot .sponsor-container img{flex:0 0 calc((100% - 45px) / 4);min-width:0;height:30px;object-fit:contain;display:block;max-width:none}
+</style>
+<script>
+fetch('../components/footer.html').then(r=>r.text()).then(html=>{
+  html=html.replace(/(src|href)="(?!https?:|mailto:|#|\.\.\/|\/)([^"]+)"/g,'$1="../$2"');
+  document.getElementById('footer').innerHTML=html;
+}).catch(()=>{});
+function scrollSponsors(direction){const slider=document.getElementById("sponsorSlider");if(slider){const logo=slider.querySelector("img");slider.scrollBy({left:direction*(logo.offsetWidth+15)*4,behavior:"smooth"});}}
+</script>
 
 </body>
 </html>
