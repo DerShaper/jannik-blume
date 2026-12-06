@@ -131,6 +131,15 @@ button.small{padding:4px 8px;font-size:.78rem}
 .gmeta{font-size:.78rem}
 .gmeta b{font-weight:500}
 .gdiff{font-variant-numeric:tabular-nums}
+.rstats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.rstat{background:var(--surface);padding:6px 9px;min-width:0}
+.rstat .rsl{display:block;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rstat b{display:block;font-size:.95rem;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rstat:last-child:nth-child(odd){grid-column:1/-1}
+.more{container-type:inline-size}
+@container (min-width:380px){.rstats{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.rstat:last-child:nth-child(odd){grid-column:auto}}
+.rsrc{font-size:.74rem}
+.rnote{margin-top:6px;font-size:.82rem;color:var(--fg);padding-left:8px;border-left:2px solid var(--line)}
 .when{font-family:var(--display);font-size:1.05rem;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .when.soon{color:var(--accent)}
 .race.closed .more,.race.closed .actions,.race.closed .mpl,.race.closed .mx,.race.closed .mdt{display:none}
@@ -797,17 +806,16 @@ function renderList(){
     m1.append(el("span","mdt",fmtDate(r)),el("span","mpl",r.place||""));
     if(r.length||r.website){const ex=el("span","mx");if(r.length)ex.append(document.createTextNode(String(r.length).replace(/\B(?=(\d{3})+$)/,".")+" m Strecke"));
       if(/^https?:\/\//i.test(r.website||"")){if(r.length)ex.append(document.createTextNode(" · "));const a=el("a",null,"Website");a.href=r.website.replace(/^http:/i,"https:");a.target="_blank";a.rel="noopener";a.onclick=e=>e.stopPropagation();a.style.color="inherit";ex.append(a);}m1.append(ex);}
-    const tr=trip(r); const m2=el("div","meta");
-    if(tr){const a=el("span");a.append(el("b",null,fmt0.format(tr.one)+" km"),document.createTextNode(" Anfahrt"));
-      const b=el("span");b.append(el("b",null,fmtH(tr.hours)),document.createTextNode(" Fahrzeit"));
-      const c=el("span");c.append(el("b",null,fmtEur.format(tr.cost)),document.createTextNode(settings.roundTrip?" Sprit hin+zurück":" Sprit"));m2.append(a,b,c);}
-    else if(!Number.isFinite(r.lat))m2.append(el("span","poswarn","⚠ Position fehlt: Rennen bearbeiten und Ort setzen"));
-    else m2.append(el("span",null,"Heimatort eintragen, um Entfernung zu sehen"));
-    if(Number.isFinite(r.fee)){const f=el("span");f.append(el("b",null,fmtEur.format(r.fee)),document.createTextNode(" Nenngeld"));m2.append(f);}
-    const more=el("div","more"); mid.append(m1,more); more.append(m2);
-    const gt=gTrip(r); if(gt){const m3=el("div","meta gmeta");
-      const g1=el("span");g1.append(document.createTextNode("Google Maps: "),el("b",null,fmt0.format(gt.one)+" km"),document.createTextNode(" · "),el("b",null,fmtH(gt.hours)),document.createTextNode(" · "),el("b",null,fmtEur.format(gt.cost)));
-      m3.append(g1); if(tr){const d=el("span","gdiff","Schätzung "+pct(tr.one,gt.one)+" km, "+pct(tr.hours,gt.hours)+" Zeit");d.title="Abweichung der Schätzung von Google Maps (Stand "+(r.gAt||"")+")";m3.append(d);} more.append(m3);} if(r.notes)more.append(el("div","meta",r.notes));
+    const tr=trip(r), gt=gTrip(r), bt=gt||tr; const more=el("div","more"); mid.append(m1,more);
+    const stats=el("div","rstats"); const cell=(lab,val)=>{const c=el("div","rstat");c.append(el("span","rsl",lab),el("b",null,val));stats.append(c);};
+    if(bt){cell("Anfahrt",fmt0.format(bt.one)+" km");cell("Fahrzeit",fmtH(bt.hours));cell("Sprit",fmtEur.format(bt.cost));}
+    if(Number.isFinite(r.fee))cell("Nenngeld",fmtEur.format(r.fee));
+    if(stats.childElementCount)more.append(stats);
+    if(!tr){const m2=el("div","meta");if(!Number.isFinite(r.lat))m2.append(el("span","poswarn","⚠ Position fehlt: Rennen bearbeiten und Ort setzen"));else m2.append(el("span",null,"Heimatort eintragen, um Entfernung zu sehen"));more.append(m2);}
+    if(bt){const src=el("div","meta rsrc");src.append(el("span",null,(gt?"Fahrtwerte laut Google Maps":"Fahrtwerte geschätzt")+(settings.roundTrip?" · Sprit hin und zurück":"")));
+      if(gt&&tr){const d=el("span","gdiff","Schätzung: "+fmt0.format(tr.one)+" km ("+pct(tr.one,gt.one)+"), "+fmtH(tr.hours)+" ("+pct(tr.hours,gt.hours)+")");d.title="Abweichung der Schätzung von Google Maps (Stand "+(r.gAt||"")+")";src.append(d);}
+      more.append(src);}
+    if(r.notes)more.append(el("div","rnote",r.notes));
     const w=whenTxt(r,t); const when=el("div","when "+w.cls,w.txt);
     const act=el("div","actions");
     const ics=icoLink("cal","Kalender (.ics)");ics.classList.add("icslink");ics.href="#";ics.onclick=e=>{e.preventDefault();e.stopPropagation();downloadIcs([r],safeName(r.name)+".ics");};
