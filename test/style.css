@@ -263,3 +263,14 @@ h2{font-size:1.35rem;line-height:1.1}
 .top + .socials a{font-size:.8rem;padding:5px 12px}
 .top + .socials + .nav{margin-top:10px}
 .actions a .ext{color:var(--accent)}
+
+/* Ziele Variante B: Anzeigetafel wie im Kalender */
+.gboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gtile{background:var(--surface);padding:12px 14px 14px;display:flex;flex-direction:column;min-width:0}
+.gtile .gv{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1;margin:6px 0 6px;text-transform:uppercase;letter-spacing:.01em}
+.gtile.gold .gv{background:var(--gold-m);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;align-self:flex-start}
+.gtile .gs{color:var(--muted);font-size:.85rem;line-height:1.35;flex:1}
+.gtile .lvl{align-self:flex-start;margin-top:10px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--surface-2)}
+@media (max-width:760px){.gboard{grid-template-columns:repeat(2,minmax(0,1fr))}.gtile .gv{font-size:1.8rem}}
+@media (max-width:380px){.gboard{grid-template-columns:minmax(0,1fr)}}
+.gtile .eyebrow{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
