@@ -158,3 +158,6 @@ h2{font-size:1.35rem;line-height:1.1}
 .actions a.vlog{display:inline-flex;align-items:center;gap:5px;background:#ff0000;border-color:#ff0000;color:#fff}
 .actions a.vlog:hover{background:#cc0000;border-color:#cc0000}
 .actions a.vlog .yt{width:16px;height:11px;flex:none}
+.board a.vlink{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
+.board a.vlink:hover{text-decoration-color:var(--accent)}
+.board a.vlink .ext{color:var(--accent);font-size:.8em}
