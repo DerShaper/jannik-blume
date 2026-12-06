@@ -155,3 +155,6 @@ h2{font-size:1.35rem;line-height:1.1}
 .sub3{font-size:1.15rem;margin:28px 0 10px}
 .board .v.wrapv{white-space:normal;overflow:visible;font-size:clamp(1.1rem,2.4vw,1.45rem);line-height:1.1}
 @media (max-width:600px){.versebox{gap:12px}.pray{font-size:2.2rem}}
+.actions a.vlog{display:inline-flex;align-items:center;gap:5px;background:#ff0000;border-color:#ff0000;color:#fff}
+.actions a.vlog:hover{background:#cc0000;border-color:#cc0000}
+.actions a.vlog .yt{width:16px;height:11px;flex:none}
