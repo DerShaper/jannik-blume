@@ -210,3 +210,6 @@ h2{font-size:1.35rem;line-height:1.1}
   .pos.p2{background:linear-gradient(160deg,#2f343b,#474e58 55%,#2f343b);border-color:#7d8795}
   .pos.p3{background:linear-gradient(160deg,#3a2616,#57391f 55%,#3a2616);border-color:#94623a}
 }
+/* YouTube-Vlog: nur rot umrandet */
+.actions a.vlog{background:var(--surface-2);border-color:#ff0000;color:var(--fg)}
+.actions a.vlog:hover{background:var(--surface-2);border-color:#cc0000}
