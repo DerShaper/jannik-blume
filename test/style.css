@@ -158,7 +158,8 @@ h2{font-size:1.35rem;line-height:1.1}
 .board a.vlink{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:3px}
 .board a.vlink:hover{text-decoration-color:var(--accent)}
 .board a.vlink .ext{color:var(--accent);font-size:.8em}
-.board>.versebox{grid-column:1 / -1;padding:16px}
+.board>.versebox{grid-column:1 / -1;padding:16px 16px 12px}
+.verse cite{line-height:1.2}
 
 /* Platzierungen: Gold, Silber, Bronze */
 .p1,.p1 .pn,.board .v.p1{color:var(--gold)}
@@ -167,3 +168,25 @@ h2{font-size:1.35rem;line-height:1.1}
 .versebox{align-items:flex-start}
 .pray{margin-top:7px}
 @media (max-width:600px){.pray{margin-top:6px}}
+
+/* Metallischer Look: Verlauf mit Glanzkante, Fallback ist die flache Farbe */
+:root{
+  --gold-m:linear-gradient(170deg,#e8c34a 0%,#b8860b 38%,#f4dc7a 50%,#9a6d05 62%,#c9971c 100%);
+  --silver-m:linear-gradient(170deg,#b9c1cb 0%,#6c7684 38%,#e4e8ee 50%,#5d6673 62%,#9099a5 100%);
+  --bronze-m:linear-gradient(170deg,#d99560 0%,#9a5522 38%,#efbb8c 50%,#83461a 62%,#b8723a 100%);
+}
+@media (prefers-color-scheme: dark){:root{
+  --gold-m:linear-gradient(170deg,#fff0a8 0%,#e0b02c 38%,#fff6c8 50%,#c08f12 62%,#f0c94a 100%);
+  --silver-m:linear-gradient(170deg,#ffffff 0%,#aab3be 38%,#ffffff 50%,#8d96a2 62%,#d5dbe2 100%);
+  --bronze-m:linear-gradient(170deg,#ffc79a 0%,#c47a3e 38%,#ffd9b8 50%,#a55f28 62%,#e09a5e 100%);
+}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .pos.p1 .pn,.titles .pn.p1,.board .v.p1{background:var(--gold-m)}
+  .pos.p2 .pn,.titles .pn.p2,.board .v.p2{background:var(--silver-m)}
+  .pos.p3 .pn,.titles .pn.p3,.board .v.p3{background:var(--bronze-m)}
+  .pos.p1 .pn,.pos.p2 .pn,.pos.p3 .pn,.titles .pn.p1,.board .v.p1,.board .v.p3{
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
+  .pos .pn{display:table;margin-left:auto}
+  .board .v.p1,.board .v.p3{display:table;max-width:100%}
+}
