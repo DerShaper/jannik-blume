@@ -148,3 +148,7 @@ h2{font-size:1.35rem;line-height:1.1}
   .top{gap:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Ein Kasten pro Saison: Unterabschnitte mit Trennlinie */
+.season .board{margin-bottom:4px}
+.sub3{font-size:1.15rem;margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
