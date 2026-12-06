@@ -259,7 +259,7 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;height:140px}
   <header class="top">
     <div>
       <div class="eyebrow"><span class="flag" aria-hidden="true"></span>Saison 2027</div>
-      <h1>Rennkalender Jannik Blume</h1><div class="stand" id="standNote"></div><div class="vtoggle" style="margin-top:6px;font-size:.8rem;letter-spacing:.02em"><style>.vtoggle a,.vtoggle a:visited{color:#044c9f}</style>Ansicht: <a href="index.html">schlicht</a> · <b>modern</b></div>
+      <h1>Rennkalender Jannik Blume</h1><div class="stand" id="standNote"></div><div class="vtoggle" style="margin-top:6px;font-size:.8rem;letter-spacing:.02em"><style>.vtoggle a,.vtoggle a:visited{color:#044c9f}</style>Ansicht: <a href="index.html">schlicht</a> · <b>modern</b> &nbsp;|&nbsp; <a href="../index.html">Zur Startseite</a></div>
     </div>
     <div class="row">
       <button class="primary" id="btnNew">＋ Rennen eintragen</button>
@@ -1062,7 +1062,7 @@ fillSettings(); renderAll(); initStore();
 function fix(){ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.classList.toggle("nofold",mq.matches);if(mq.matches)d.open=true;});}
 ids.forEach(id=>{const d=document.getElementById(id);if(!d)return;d.querySelector("summary").addEventListener("click",e=>{if(mq.matches&&!e.target.closest(".opts"))e.preventDefault();});});
 mq.addEventListener("change",fix);fix();})();</script>
-<div id="footer" class="jbfoot"></div>
+<div class="jbfoot" style="padding-bottom:0"><a href="../ziele.html">Zurück zu den Zielen</a> · <a href="../index.html">Zur Startseite</a></div><div id="footer" class="jbfoot"></div>
 <style>
 .jbfoot{max-width:650px;margin:0 auto;padding:12px 12px 24px;text-align:center;font-family:"courier new",Courier,monospace;color:#000;font-size:16px;line-height:normal}
 .jbfoot h3{font-family:inherit;font-size:1.17em;font-weight:700;margin:1em 0;letter-spacing:0;text-transform:none;color:#000}
