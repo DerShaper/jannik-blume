@@ -164,3 +164,6 @@ h2{font-size:1.35rem;line-height:1.1}
 .p1,.p1 .pn,.board .v.p1{color:var(--gold)}
 .p2,.p2 .pn{color:var(--silver)}
 .p3,.p3 .pn,.board .v.p3{color:var(--bronze)}
+.versebox{align-items:flex-start}
+.pray{margin-top:7px}
+@media (max-width:600px){.pray{margin-top:6px}}
