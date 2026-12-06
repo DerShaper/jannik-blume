@@ -293,7 +293,9 @@ details.panel>summary,.board .v,.when,.date{font-family:"Courier New",Courier,mo
 .chip .dot,.lhead .dot{border-radius:0}
 .optchip:has(input:checked)::before{background:#000;border-color:#000;color:#fff}
 .splitter .grip,.hsplit .grip,.splitter::before,.hsplit::before{border-radius:0}
-.splitter .grip,.hsplit .grip{background:#bdbdbd}
+.splitter .grip,.hsplit .grip{background:#000;opacity:1;transition:transform .15s}
+.splitter:hover .grip,.splitter.drag .grip{transform:scaleX(1.5)}
+.hsplit:hover .grip,.hsplit.drag .grip{transform:scaleY(1.5)}
 .splitter:hover .grip,.splitter.drag .grip,.hsplit:hover .grip,.hsplit.drag .grip{background:#000}
 .splitter::before,.hsplit::before{background:#000;transition:background .15s}
 .splitter:hover::before,.splitter.drag::before{background:#000;width:3px;left:6.5px}
