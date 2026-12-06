@@ -15,7 +15,7 @@
   var head =
     '<header class="top"><a href="index.html" class="logo-link"><img class="logo" src="../bilder/logos/jb-logo.png" alt="JB Logo"></a><div>' +
       '<h1><a href="index.html">Jannik Blume <span class="num">#177</span></a></h1>' +
-      '<div class="sub">Deutscher Motocross-Fahrer für das <a href="https://www.schrems-racing.de/" target="_blank" rel="noopener">Schrems Fantic Racing Team</a></div>' +
+      '<div class="sub">Deutscher Motocross-Fahrer für das <a href="https://www.schrems-racing.de/informationen/schrems-fantic-racing-team/" target="_blank" rel="noopener">Schrems Fantic Racing Team</a></div>' +
     '</div></header>' +
     '<nav class="nav" aria-label="Seiten">'+nav+'</nav>';
   var sponsors = [
