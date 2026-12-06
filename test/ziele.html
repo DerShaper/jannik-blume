@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body data-page="ziele">
 <div class="wrap">
@@ -64,6 +64,43 @@
       <div class="gtile"><div class="eyebrow">ADAC MX Masters</div><div class="gv">Erfahrung</div><div class="gs">im internationalen Fahrerfeld die Füße nass machen.</div><span class="lvl">International</span></div>
     </div>
   </section>
+
+  <section class="panel">
+    <h2><span class="eyebrow">Für 2027 · Variante C: Rennstrecke</span>Ziele</h2>
+    <p class="ladder-intro">Scroll die Strecke entlang: vom Start der Saison bis zur Zielflagge.</p>
+    <div class="track" id="track">
+      <div class="rail" aria-hidden="true"><div class="fill" id="trackFill"></div></div>
+      <div class="tstart"><span class="tbadge">Start · Saison 2027</span></div>
+      <ol class="cps">
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">Regional</div><div class="gt">Regional</div><span class="target win">Sieg</span><div class="gd">konstant um den Sieg fahren.</div></div></li>
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">Überregional</div><div class="gt">Überregional</div><span class="target win">Sieg</span><div class="gd">CrossFinals Sieg in der MX1 Kategorie.</div></div></li>
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">Überregional</div><div class="gt">Amateur SX Series - MX1</div><span class="target win">Sieg</span><div class="gd">der Sieg, sofern es der Rennkalender zulässt.</div></div></li>
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">National</div><div class="gt">Deutsche Meisterschaft - Open</div><span class="target">Top 10 · Top 5</span><div class="gd">die Top 10 fest im Visier, die Top 5 als ambitioniertes Ziel.</div></div></li>
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">International</div><div class="gt">ADAC MX Masters</div><span class="target">Erfahrung</span><div class="gd">im internationalen Fahrerfeld die Füße nass machen.</div></div></li>
+      <li class="cp"><span class="node" aria-hidden="true"></span><div class="cpcard"><div class="eyebrow">International</div><div class="gt">Zweitakt Europameisterschaft</div><span class="target">Punkte</span><div class="gd">den Sprung in die Punkteränge schaffen.</div></div></li>
+      </ol>
+      <div class="tend"><span class="flag big" aria-hidden="true"></span><span class="tbadge fin">Ziel</span></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var track=document.getElementById('track'), fill=document.getElementById('trackFill');
+    var cps=[].slice.call(track.querySelectorAll('.cp'));
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){cps.forEach(function(c){c.classList.add('in','hit')});fill.style.height='100%';return;}
+    track.classList.add('anim');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px'});
+    cps.forEach(function(c){io.observe(c)});
+    function upd(){
+      var r=track.getBoundingClientRect(), mark=innerHeight*0.6;
+      var p=Math.max(0,Math.min(1,(mark-r.top)/r.height));
+      fill.style.height=(p*100)+'%';
+      cps.forEach(function(c){var n=c.querySelector('.node').getBoundingClientRect();c.classList.toggle('hit',n.top+n.height/2<mark);});
+      track.classList.toggle('done',p>=0.999);
+    }
+    addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  })();
+  </script>
 
   <nav class="tiles" aria-label="Weiter">
     <a class="tile hl" href="../rennkalender-2027/modern.html"><div><div class="t">Rennkalender 2027 ansehen</div><div class="d">Alle Termine der Saison</div></div><span class="go">›</span></a>
