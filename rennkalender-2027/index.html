@@ -151,6 +151,9 @@ button.small{padding:4px 8px;font-size:.78rem}
 .race.past{opacity:.55}
 .dcol{display:flex;gap:4px;align-items:stretch}
 .dcol .date{width:62px}
+.race.clash .date{border-color:#d62828!important;color:#d62828!important;background:#fdecec!important}.race.clash .date .m{color:#d62828!important}
+.race.clash .rname{color:#d62828}
+.clashnote{color:#d62828;font-size:.78rem;font-weight:600;margin-top:3px}
 .rnum{width:22px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:.9rem;letter-spacing:-.02em;color:#fff;border:1px solid #000;border-radius:6px;font-variant-numeric:tabular-nums;text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .rnum.none{background:var(--surface-2);color:var(--muted);text-shadow:none}
 .race.sel{background:var(--surface-2);border-radius:6px;box-shadow:inset 0 0 0 2px var(--fg);padding-inline:10px}
@@ -969,8 +972,9 @@ function renderList(){
   if(!races.length){const e=el("div","empty");e.append(el("strong",null,"Noch keine Rennen eingetragen"),document.createTextNode("Trag dein erstes Rennen über „Rennen eintragen“ ein. Strecke aus der Liste wählen, dann sitzt der Punkt sofort auf der Karte."));box.append(e);return;}
   if(!list.length){box.append(el("div","empty","Keine Rennen für diese Auswahl."));return;}
   const order=new Map(races.filter(r=>(r.end||r.start)>=t).sort((a,b)=>(a.start||"").localeCompare(b.start||"")).map((r,i)=>[r.id,i+1]));
+  const clash=new Map(); for(const a of list)for(const b of list){if(a===b||!a.start||!b.start)continue;if(a.start<=(b.end||b.start)&&b.start<=(a.end||a.start)){if(!clash.has(a.id))clash.set(a.id,[]);clash.get(a.id).push(b);}}
   for(const r of list){
-    const row=el("div","race"+((r.end||r.start)<t?" past":"")+(r.id===selectedId?" sel":"")); row.dataset.id=r.id; row.tabIndex=0;
+    const row=el("div","race"+((r.end||r.start)<t?" past":"")+(r.id===selectedId?" sel":"")+(clash.has(r.id)?" clash":"")); row.dataset.id=r.id; row.tabIndex=0;
     const sd=new Date(r.start+"T00:00:00"); const date=el("div","date"); date.append(el("div","d",String(sd.getDate())),el("div","m",MON[sd.getMonth()]));
     const mid=el("div"); mid.style.minWidth="0"; mid.append(el("div","rname",r.name));
     const chip=el("span","chip"); chip.style.cursor="default"; const dot=el("span","dot"); dot.style.background=colorOf(r.series); chip.append(dot,el("span","ct",r.series)); chip.title=r.series;
@@ -979,7 +983,9 @@ function renderList(){
     m1.append(el("span","mdt",fmtDate(r)),el("span","mpl",r.place||""));
     if(r.length||r.website){const ex=el("span","mx");if(r.length)ex.append(document.createTextNode(String(r.length).replace(/\B(?=(\d{3})+$)/,".")+" m Strecke"));
       if(/^https?:\/\//i.test(r.website||"")){if(r.length)ex.append(document.createTextNode(" · "));const a=el("a",null,"Website");a.href=r.website.replace(/^http:/i,"https:");a.target="_blank";a.rel="noopener";a.onclick=e=>e.stopPropagation();a.style.color="inherit";ex.append(a);}m1.append(ex);}
-    const tr=trip(r), gt=gTrip(r), bt=gt||tr; const more=el("div","more"); mid.append(m1,more);
+    const tr=trip(r), gt=gTrip(r), bt=gt||tr; const more=el("div","more"); mid.append(m1);
+    if(clash.has(r.id))mid.append(el("div","clashnote","⚠ Überschneidung mit "+clash.get(r.id).map(x=>x.name).join(", ")));
+    mid.append(more);
     const stats=el("div","rstats"); const cell=(lab,val)=>{const c=el("div","rstat");c.append(el("span","rsl",lab),el("b",null,val));stats.append(c);};
     if(bt){cell("Anfahrt",fmt0.format(bt.one)+" km");cell("Fahrzeit",fmtH(bt.hours));cell("Sprit",fmtEur.format(bt.cost));}
     if(Number.isFinite(r.fee))cell("Nenngeld",fmtEur.format(r.fee));
